@@ -1,10 +1,4 @@
 <!DOCTYPE html>
-<!--
-  DIAMANT — INTERNAL OPERATING DOC · FOUNDERS ONLY
-  Single source of truth: what we sell, to whom, how it's packaged, and what's still open.
-  Anything marked  ▸  or  [ fill ]  is for you two to settle.
-  Not a public landing page.
--->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,290 +6,168 @@
 <title>Diamant — Operating Doc</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black:        #070709;
-    --black-2:      #0c0c10;
-    --black-3:      #121218;
-    --black-4:      #1a1a22;
-    --black-5:      #25252f;
-
-    --purple:        #2F0696;   /* brand primary — deep */
-    --purple-mid:    #5b2fd6;
-    --purple-soft:   #8a64f0;
-    --purple-bright: #b6a0ff;   /* readable accent on dark */
-    --purple-light:  #cdb9ff;
-    --purple-muted:  #2a1a66;   /* badge fills */
-    --purple-ghost:  #140d2e;   /* tinted panel bg */
-
-    --lime:      #DDFF00;       /* accent text only — its own gradient, sparing */
-    --lime-soft: #b6e000;
-
-    --pink:      #ff5fa2;       /* secondary accent — select borders / words, sparing */
-    --pink-soft: #ff93c4;
-
-    --white:       #f4f3f8;
-    --white-dim:   #a4a2b2;
-    --white-ghost: #57555f;
-
-    --border:        rgba(139,100,240,0.13);
-    --border-strong: rgba(139,100,240,0.28);
-    --border-pink:   rgba(255,95,162,0.45);
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --black:#070709;--black-2:#0c0c10;--black-3:#121218;--black-4:#1a1a22;--black-5:#25252f;
+    --purple:#2F0696;--purple-mid:#5b2fd6;--purple-soft:#8a64f0;--purple-bright:#b6a0ff;
+    --purple-light:#cdb9ff;--purple-muted:#2a1a66;--purple-ghost:#140d2e;
+    --lime:#DDFF00;--lime-soft:#b6e000;
+    --pink:#ff5fa2;--pink-soft:#ff93c4;
+    --white:#f4f3f8;--white-dim:#a4a2b2;--white-ghost:#57555f;
+    --border:rgba(139,100,240,0.13);--border-strong:rgba(139,100,240,0.28);
+    --border-pink:rgba(255,95,162,0.45);
   }
+  html{font-size:16px;scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);line-height:1.7;min-height:100vh;-webkit-font-smoothing:antialiased;position:relative}
+  body::before{content:'';position:fixed;top:-240px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(47,6,150,0.42),transparent 65%);pointer-events:none;z-index:0}
+  ::selection{background:var(--purple-muted);color:var(--lime)}
+  .page{max-width:960px;margin:0 auto;padding:76px 48px 130px;position:relative;z-index:1}
+  .lime-grad{background:linear-gradient(100deg,var(--lime),var(--lime-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
-  html { font-size: 16px; scroll-behavior: smooth; }
+  /* HEADER */
+  .doc-header{border-bottom:0.5px solid var(--border-strong);padding-bottom:46px;margin-bottom:70px}
+  .doc-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .doc-eyebrow::after{content:'';flex:1;height:0.5px;background:var(--border);max-width:70px}
+  .brand-lockup{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .gem{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(139,100,240,0.5))}
+  .doc-title{font-size:clamp(40px,6vw,62px);font-weight:800;line-height:1;letter-spacing:-0.04em}
+  .doc-title .mark{background:linear-gradient(120deg,var(--purple-light),var(--purple-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .doc-tagline{font-size:clamp(17px,2.4vw,22px);font-weight:600;letter-spacing:-0.02em;margin-bottom:18px}
+  .doc-subtitle{font-size:15px;color:var(--white-dim);max-width:560px;line-height:1.75}
+  .doc-meta{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+  .meta-pill{font-size:11px;font-weight:500;padding:6px 14px;border:0.5px solid var(--border-strong);border-radius:30px;color:var(--white-dim);letter-spacing:0.03em}
+  .meta-pill.accent{color:var(--purple-bright)}
 
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--black);
-    color: var(--white);
-    line-height: 1.7;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    position: relative;
-  }
+  /* SECTIONS */
+  .section{margin-bottom:78px}
+  .section-header{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  .section-num{font-size:11px;font-weight:700;color:var(--purple-bright);letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
+  .section-title{font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+  .section-intro{font-size:14px;color:var(--white-dim);line-height:1.75;max-width:640px;margin:-14px 0 30px}
+  .section-divider{height:0.5px;background:var(--border);margin-bottom:78px}
 
-  body::before {
-    content: '';
-    position: fixed;
-    top: -240px; left: 50%; transform: translateX(-50%);
-    width: 900px; height: 600px;
-    background: radial-gradient(ellipse at center, rgba(47,6,150,0.42), transparent 65%);
-    pointer-events: none; z-index: 0;
-  }
+  /* POSITIONING */
+  .positioning-block{background:linear-gradient(150deg,var(--purple-ghost),var(--black-3));border:0.5px solid var(--border-strong);border-radius:18px;padding:44px 46px;position:relative;overflow:hidden}
+  .positioning-block::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple-soft),transparent)}
+  .positioning-label{font-size:10px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:18px}
+  .positioning-statement{font-size:clamp(21px,3vw,30px);font-weight:700;letter-spacing:-0.025em;line-height:1.32;margin-bottom:22px}
+  .positioning-statement .pp{color:var(--purple-bright)}
+  .positioning-sub{font-size:14px;color:var(--white-dim);line-height:1.75;max-width:600px}
+  .positioning-sub strong{color:var(--white);font-weight:600}
 
-  ::selection { background: var(--purple-muted); color: var(--lime); }
+  /* BRAND */
+  .brand-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  @media(max-width:760px){.brand-grid{grid-template-columns:1fr}}
+  .brand-card{background:var(--black-3);border:0.5px solid var(--border);border-radius:14px;padding:26px 28px}
+  .brand-card-label{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--white-ghost);margin-bottom:18px}
+  .swatches{display:flex;flex-direction:column;gap:10px}
+  .swatch{display:flex;align-items:center;gap:14px}
+  .swatch-chip{width:38px;height:38px;border-radius:9px;flex-shrink:0;border:0.5px solid rgba(255,255,255,0.08)}
+  .swatch-meta{display:flex;flex-direction:column;gap:1px}
+  .swatch-name{font-size:13px;font-weight:600}
+  .swatch-hex{font-size:11px;color:var(--white-dim);letter-spacing:0.04em}
+  .swatch-role{font-size:11px;color:var(--white-ghost)}
+  .type-row{margin-bottom:22px}.type-row:last-child{margin-bottom:0}
+  .type-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-ghost);margin-bottom:8px}
+  .type-sample-1{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.05}
+  .type-sample-2{font-size:15px;font-weight:400;color:var(--white-dim)}
+  .type-name{font-size:12px;color:var(--purple-bright);font-weight:600;margin-top:6px}
 
-  .page { max-width: 920px; margin: 0 auto; padding: 76px 48px 130px; position: relative; z-index: 1; }
+  /* OFFER SECTIONS */
+  .offer-block{margin-bottom:50px}
+  .offer-hero{background:linear-gradient(155deg,var(--purple-ghost),var(--black-3));border:0.5px solid var(--border-strong);border-radius:16px;padding:36px 38px;position:relative;overflow:hidden;margin-bottom:22px}
+  .offer-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple-soft),transparent)}
+  .offer-hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+  .offer-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple-bright);background:var(--purple-muted);padding:4px 11px;border-radius:20px}
+  .offer-role{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-ghost)}
+  .offer-name{font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px}
+  .offer-outcome{font-size:14px;font-weight:600;color:var(--purple-bright);margin-bottom:14px}
+  .offer-mechanic{font-size:13px;color:var(--white-dim);line-height:1.65;max-width:580px}
+  .offer-mechanic strong{color:var(--white);font-weight:600}
+  .offer-conversion{margin-top:14px;font-size:12px;color:var(--white-ghost)}
+  .offer-conversion b{color:var(--white);font-weight:600}
 
-  .lime-grad {
-    background: linear-gradient(100deg, var(--lime), var(--lime-soft));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  }
+  /* ICP + PAIN */
+  .icp-pain{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  @media(max-width:760px){.icp-pain{grid-template-columns:1fr}}
+  .icp-mini{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 24px}
+  .icp-mini-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:10px}
+  .icp-mini-name{font-size:16px;font-weight:700;margin-bottom:4px}
+  .icp-mini-note{font-size:12px;color:var(--white-dim);line-height:1.6}
+  .icp-mini-note strong{color:var(--white);font-weight:600}
+  .pain-card{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 24px}
+  .pain-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+  .pain-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .pain-list li{font-size:13px;color:var(--white-dim);line-height:1.55;padding-left:20px;position:relative}
+  .pain-list li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:1px;transform:rotate(45deg);background:var(--purple-soft)}
+  .pain-list li strong{color:var(--white);font-weight:600;font-style:italic}
+  .pain-list li span{color:var(--white-ghost);font-size:12px}
 
-  /* ============== HEADER ============== */
-  .doc-header { border-bottom: 0.5px solid var(--border-strong); padding-bottom: 46px; margin-bottom: 70px; }
-  .doc-eyebrow {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--purple-bright); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
-  }
-  .doc-eyebrow::after { content:''; flex:1; height:0.5px; background: var(--border); max-width: 70px; }
+  /* TIER LADDER */
+  .tier-ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:860px){.tier-ladder{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.tier-ladder{grid-template-columns:1fr}}
+  .t-card{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 20px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .t-card.pushed{border-color:var(--border-pink)}
+  .t-card.pushed::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--pink-soft),transparent)}
+  .t-card.enterprise{background:linear-gradient(160deg,#0a0a0c,#15101f);border-color:var(--border-strong)}
+  .t-stone{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .t-dot{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);flex-shrink:0}
+  .t-name{font-size:15px;font-weight:800;letter-spacing:-0.01em}
+  .t-level{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-ghost);margin-bottom:14px}
+  .t-card.pushed .t-level{color:var(--pink)}
+  .t-card.enterprise .t-level{color:var(--purple-bright)}
+  .t-items{list-style:none;display:flex;flex-direction:column;gap:7px;flex:1}
+  .t-items li{font-size:11.5px;color:var(--white-dim);line-height:1.45;padding-left:16px;position:relative}
+  .t-items li::before{content:'+';position:absolute;left:0;color:var(--purple-soft);font-weight:700;font-size:12px}
+  .t-items li.base::before{content:'●';color:var(--white-ghost);font-size:7px;top:4px}
+  .t-items li strong{color:var(--white);font-weight:600}
+  .t-items li em{color:var(--purple-bright);font-style:normal;font-size:11px}
+  .t-pushed-tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);border:0.5px solid var(--border-pink);padding:3px 9px;border-radius:14px;margin-top:14px}
+  .t-enterprise-tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple-bright);border:0.5px solid var(--border-strong);padding:3px 9px;border-radius:14px;margin-top:14px}
 
-  .brand-lockup { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
-  .gem { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 0 14px rgba(139,100,240,0.5)); }
-  .doc-title { font-size: clamp(40px, 6vw, 62px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-  .doc-title .mark {
-    background: linear-gradient(120deg, var(--purple-light), var(--purple-soft));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .doc-tagline { font-size: clamp(17px, 2.4vw, 22px); font-weight: 600; letter-spacing: -0.02em; color: var(--white); margin-bottom: 18px; }
-  .doc-subtitle { font-size: 15px; color: var(--white-dim); max-width: 560px; line-height: 1.75; }
-  .doc-meta { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .meta-pill {
-    font-size: 11px; font-weight: 500; padding: 6px 14px; border: 0.5px solid var(--border-strong);
-    border-radius: 30px; color: var(--white-dim); letter-spacing: 0.03em;
-  }
-  .meta-pill.accent { color: var(--purple-bright); border-color: var(--border-strong); }
+  /* BOTTLENECKS */
+  .bottleneck-list{display:flex;flex-direction:column;gap:12px}
+  .bottleneck{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 26px}
+  .bottleneck-head{display:flex;gap:12px;align-items:baseline;margin-bottom:8px}
+  .bottleneck-num{font-size:11px;font-weight:700;color:var(--pink);letter-spacing:0.08em;white-space:nowrap}
+  .bottleneck-title{font-size:14.5px;font-weight:700;letter-spacing:-0.01em}
+  .bottleneck-body{font-size:13px;color:var(--white-dim);line-height:1.65}
+  .bottleneck-move{font-size:13px;color:var(--white);line-height:1.6;margin-top:10px;padding:12px 16px;background:rgba(139,100,240,0.08);border-radius:8px}
+  .bottleneck-move b{color:var(--purple-bright);font-weight:600}
 
-  /* ============== SECTIONS ============== */
-  .section { margin-bottom: 78px; }
-  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 34px; }
-  .section-num {
-    font-size: 11px; font-weight: 700; color: var(--purple-bright);
-    letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; padding-top: 3px;
-  }
-  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-  .section-intro { font-size: 14px; color: var(--white-dim); line-height: 1.75; max-width: 640px; margin: -14px 0 30px; }
-  .section-divider { height: 0.5px; background: var(--border); margin-bottom: 78px; }
+  /* DECISIONS */
+  .decision{background:var(--black-3);border:0.5px solid var(--border-pink);border-radius:12px;padding:20px 26px;margin-bottom:11px}
+  .decision-q{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin-bottom:7px;display:flex;gap:10px}
+  .decision-q .marker{color:var(--pink);flex-shrink:0;font-weight:700}
+  .decision-body{font-size:13px;color:var(--white-dim);line-height:1.65;padding-left:25px}
+  .decision-body .note{color:var(--purple-bright);font-weight:600}
 
-  /* ============== POSITIONING ============== */
-  .positioning-block {
-    background: linear-gradient(150deg, var(--purple-ghost), var(--black-3));
-    border: 0.5px solid var(--border-strong); border-radius: 18px;
-    padding: 44px 46px; position: relative; overflow: hidden;
-  }
-  .positioning-block::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:1px;
-    background: linear-gradient(90deg, transparent, var(--purple-soft), transparent);
-  }
-  .positioning-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple-bright); margin-bottom: 18px; }
-  .positioning-statement { font-size: clamp(21px, 3vw, 30px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.32; margin-bottom: 22px; }
-  .positioning-statement .pp { color: var(--purple-bright); }
-  .positioning-sub { font-size: 14px; color: var(--white-dim); line-height: 1.75; max-width: 600px; }
-  .positioning-sub strong { color: var(--white); font-weight: 600; }
+  /* NEXT */
+  .action-block{background:linear-gradient(160deg,var(--purple-ghost),var(--black-2));border:0.5px solid var(--border-strong);border-radius:18px;padding:40px 40px 36px;position:relative;overflow:hidden}
+  .action-block::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple-soft),transparent)}
+  .next-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.next-grid{grid-template-columns:1fr}}
+  .next-card{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 24px}
+  .next-card.wide{grid-column:1/-1}
+  .next-title{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--purple-bright)}
+  .next-card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .next-card li{font-size:13px;color:var(--white-dim);line-height:1.5;padding-left:24px;position:relative}
+  .next-card li::before{content:'☐';position:absolute;left:0;color:var(--white-ghost)}
 
-  /* ============== BRAND SYSTEM ============== */
-  .brand-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
-  @media (max-width: 760px) { .brand-grid { grid-template-columns: 1fr; } }
-  .brand-card { background: var(--black-3); border: 0.5px solid var(--border); border-radius: 14px; padding: 26px 28px; }
-  .brand-card-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white-ghost); margin-bottom: 18px; }
-  .swatches { display: flex; flex-direction: column; gap: 10px; }
-  .swatch { display: flex; align-items: center; gap: 14px; }
-  .swatch-chip { width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0; border: 0.5px solid rgba(255,255,255,0.08); }
-  .swatch-meta { display: flex; flex-direction: column; gap: 1px; }
-  .swatch-name { font-size: 13px; font-weight: 600; }
-  .swatch-hex { font-size: 11px; color: var(--white-dim); letter-spacing: 0.04em; }
-  .swatch-role { font-size: 11px; color: var(--white-ghost); }
+  /* FOOTER */
+  .doc-footer{border-top:0.5px solid var(--border);padding-top:30px;margin-top:90px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .footer-brand{font-size:16px;font-weight:800;letter-spacing:-0.03em}
+  .footer-brand .mark{background:linear-gradient(100deg,var(--purple-bright),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .footer-note{font-size:12px;color:var(--white-ghost)}
 
-  .type-row { margin-bottom: 22px; }
-  .type-row:last-child { margin-bottom: 0; }
-  .type-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white-ghost); margin-bottom: 8px; }
-  .type-sample-1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-  .type-sample-2 { font-size: 15px; font-weight: 400; color: var(--white-dim); }
-  .type-name { font-size: 12px; color: var(--purple-bright); font-weight: 600; margin-top: 6px; }
-
-  /* ============== OFFERS ============== */
-  .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 760px) { .offer-grid { grid-template-columns: 1fr; } }
-  .offer-card {
-    background: var(--black-3); border: 0.5px solid var(--border); border-radius: 14px;
-    padding: 28px 24px; position: relative; transition: border-color 0.25s, transform 0.25s;
-  }
-  .offer-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
-  .offer-badge {
-    display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--purple-bright); background: var(--purple-muted); padding: 4px 11px; border-radius: 20px; margin-bottom: 16px;
-  }
-  .offer-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .offer-outcome { font-size: 12.5px; font-weight: 600; color: var(--purple-bright); margin-bottom: 16px; }
-  .offer-line { font-size: 12px; color: var(--white-dim); line-height: 1.6; margin-bottom: 14px; }
-  .offer-meta-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white-ghost); margin-bottom: 5px; }
-  .offer-meta-val { font-size: 12px; color: var(--white); line-height: 1.55; margin-bottom: 12px; }
-  .offer-meta-val:last-child { margin-bottom: 0; }
-  .offer-meta-val .muted { color: var(--white-dim); }
-
-  /* ============== ICP ============== */
-  .icp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 760px) { .icp-grid { grid-template-columns: 1fr; } }
-  .icp-card { background: var(--black-3); border: 0.5px solid var(--border); border-radius: 14px; padding: 26px 28px; }
-  .icp-card.span2 { grid-column: 1 / -1; }
-  .icp-tag {
-    display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    padding: 4px 11px; border-radius: 20px; margin-bottom: 14px;
-    background: var(--purple-muted); color: var(--purple-bright);
-  }
-  .icp-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .icp-role { font-size: 12px; color: var(--white-dim); margin-bottom: 18px; }
-  .icp-body { font-size: 13px; color: var(--white-dim); line-height: 1.7; }
-  .icp-body strong { color: var(--white); font-weight: 600; }
-  .icp-body em { color: var(--purple-bright); font-style: normal; }
-  .icp-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
-  .icp-list li { font-size: 12.5px; color: var(--white-dim); line-height: 1.5; padding-left: 18px; position: relative; }
-  .icp-list li::before { content:'◇'; position:absolute; left:0; color: var(--purple-soft); font-size: 10px; top: 2px; }
-  .flag {
-    margin-top: 16px; font-size: 12px; color: var(--white-dim); line-height: 1.6;
-    padding: 12px 16px; background: rgba(139,100,240,0.08); border-left: 2px solid var(--purple-soft); border-radius: 8px;
-  }
-  .flag strong { color: var(--purple-bright); font-weight: 600; }
-
-  /* ============== TIERS ============== */
-  .tier-system-note {
-    font-size: 13.5px; color: var(--white-dim); line-height: 1.75; margin-bottom: 26px;
-    padding: 18px 22px; background: var(--black-3); border-radius: 10px; border-left: 2px solid var(--purple-soft);
-  }
-  .tier-system-note strong { color: var(--white); font-weight: 600; }
-  .tier-system-note em { color: var(--purple-bright); font-style: normal; }
-  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 760px) { .tier-grid { grid-template-columns: 1fr; } }
-  .tier-card { background: var(--black-3); border: 0.5px solid var(--border); border-radius: 14px; padding: 26px 24px; position: relative; overflow: hidden; }
-  .tier-card.flagship { border-color: var(--border-pink); background: linear-gradient(170deg, rgba(47,6,150,0.26), var(--black-3)); }
-  .tier-card.flagship::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:1px;
-    background: linear-gradient(90deg, transparent, var(--purple-soft), transparent);
-  }
-  .tier-stone { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
-  .tier-dot { width: 11px; height: 11px; border-radius: 2px; transform: rotate(45deg); }
-  .tier-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .tier-level { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white-ghost); margin-bottom: 16px; }
-  .tier-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .tier-list li { font-size: 12.5px; color: var(--white-dim); line-height: 1.5; padding-left: 18px; position: relative; }
-  .tier-list li::before { content:'+'; position:absolute; left:0; color: var(--purple-soft); font-weight: 700; }
-  .tier-list li.base::before { content:'●'; color: var(--white-ghost); font-size: 8px; top: 4px; }
-  .tier-list li strong { color: var(--white); font-weight: 600; }
-  .tier-list li em { color: var(--purple-bright); font-style: normal; }
-  .tier-price { font-size: 11px; color: var(--white-ghost); margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--border); }
-  .tier-price b { color: var(--purple-bright); }
-
-  .blackdiamond {
-    margin-top: 14px; background: linear-gradient(120deg, #0a0a0c, #15101f);
-    border: 0.5px solid var(--border-strong); border-radius: 14px; padding: 22px 26px;
-    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
-  }
-  .bd-dot { width: 14px; height: 14px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #2b2b33, #06060a); border: 0.5px solid var(--purple-soft); flex-shrink: 0; }
-  .bd-text { font-size: 13px; color: var(--white-dim); line-height: 1.65; flex: 1; min-width: 240px; }
-  .bd-text strong { color: var(--white); font-weight: 700; }
-  .bd-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple-bright); border: 0.5px solid var(--border-strong); padding: 5px 12px; border-radius: 20px; }
-
-  /* ============== ADD-ONS ============== */
-  .addon-list { display: flex; flex-direction: column; gap: 10px; }
-  .addon-row {
-    display: grid; grid-template-columns: 190px 1fr auto; gap: 18px; align-items: center;
-    background: var(--black-3); border: 0.5px solid var(--border); border-radius: 11px; padding: 18px 22px;
-  }
-  @media (max-width: 760px) { .addon-row { grid-template-columns: 1fr; gap: 6px; } }
-  .addon-name { font-size: 14px; font-weight: 700; }
-  .addon-desc { font-size: 12.5px; color: var(--white-dim); line-height: 1.55; }
-  .addon-tier { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; padding: 5px 12px; border-radius: 20px; }
-  .addon-tier.sapphire { background: var(--purple-muted); color: var(--purple-bright); }
-  .addon-tier.diamond { background: rgba(221,255,0,0.12); color: var(--lime); }
-  .addon-tier.native { background: rgba(255,95,162,0.12); color: var(--pink); }
-
-  /* ============== ROLES ============== */
-  .role-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-  @media (max-width: 760px) { .role-grid { grid-template-columns: 1fr; } }
-  .role-card { background: var(--black-3); border: 0.5px solid var(--border); border-radius: 12px; padding: 22px 24px; }
-  .role-engine { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
-  .role-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-bright); margin-bottom: 12px; }
-  .role-desc { font-size: 12.5px; color: var(--white-dim); line-height: 1.6; }
-
-  /* ============== BOTTLENECKS ============== */
-  .bottleneck-list { display: flex; flex-direction: column; gap: 12px; }
-  .bottleneck { background: var(--black-3); border: 0.5px solid var(--border); border-radius: 12px; padding: 22px 26px; }
-  .bottleneck-head { display: flex; gap: 12px; align-items: baseline; margin-bottom: 8px; }
-  .bottleneck-num { font-size: 11px; font-weight: 700; color: var(--pink); letter-spacing: 0.08em; white-space: nowrap; }
-  .bottleneck-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
-  .bottleneck-body { font-size: 13px; color: var(--white-dim); line-height: 1.65; }
-  .bottleneck-move { font-size: 13px; color: var(--white); line-height: 1.6; margin-top: 10px; padding: 12px 16px; background: rgba(139,100,240,0.08); border-radius: 8px; }
-  .bottleneck-move b { color: var(--purple-bright); font-weight: 600; }
-
-  /* ============== DECISIONS ============== */
-  .decision { background: var(--black-3); border: 0.5px solid var(--border-pink); border-radius: 12px; padding: 20px 26px; margin-bottom: 11px; }
-  .decision-q { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 7px; display: flex; gap: 10px; }
-  .decision-q .marker { color: var(--pink); flex-shrink: 0; font-weight: 700; }
-  .decision-body { font-size: 13px; color: var(--white-dim); line-height: 1.65; padding-left: 25px; }
-  .decision-body .note { color: var(--purple-bright); font-weight: 600; }
-
-  /* ============== NEXT ============== */
-  .action-block { background: linear-gradient(160deg, var(--purple-ghost), var(--black-2)); border: 0.5px solid var(--border-strong); border-radius: 18px; padding: 40px 40px 36px; position: relative; overflow: hidden; }
-  .action-block::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background: linear-gradient(90deg, transparent, var(--purple-soft), transparent); }
-  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 760px) { .next-grid { grid-template-columns: 1fr; } }
-  .next-card { background: var(--black-3); border: 0.5px solid var(--border); border-radius: 12px; padding: 22px 24px; }
-  .next-card.wide { grid-column: 1 / -1; }
-  .next-title { font-size: 13px; font-weight: 700; margin-bottom: 14px; color: var(--purple-bright); }
-  .next-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .next-card li { font-size: 13px; color: var(--white-dim); line-height: 1.5; padding-left: 24px; position: relative; }
-  .next-card li::before { content:'☐'; position:absolute; left:0; color: var(--white-ghost); }
-
-  /* ============== FOOTER ============== */
-  .doc-footer { border-top: 0.5px solid var(--border); padding-top: 30px; margin-top: 90px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .footer-brand { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
-  .footer-brand .mark { background: linear-gradient(100deg, var(--purple-bright), var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .footer-note { font-size: 12px; color: var(--white-ghost); }
-
-  /* ============== REVEAL ============== */
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  .doc-header > * { opacity: 0; transform: translateY(18px); animation: rise 0.7s forwards; }
-  .doc-eyebrow { animation-delay: 0.05s; }
-  .brand-lockup { animation-delay: 0.16s; }
-  .doc-tagline { animation-delay: 0.28s; }
-  .doc-subtitle { animation-delay: 0.4s; }
-  .doc-meta { animation-delay: 0.52s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-
-  @media (max-width: 720px) { .page { padding: 56px 22px 90px; } }
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .doc-header>*{opacity:0;transform:translateY(18px);animation:rise 0.7s forwards}
+  .doc-eyebrow{animation-delay:0.05s}.brand-lockup{animation-delay:0.16s}.doc-tagline{animation-delay:0.28s}.doc-subtitle{animation-delay:0.4s}.doc-meta{animation-delay:0.52s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:720px){.page{padding:56px 22px 90px}}
 </style>
 </head>
 <body>
@@ -312,12 +184,12 @@
       </svg>
       <h1 class="doc-title"><span class="mark">Diamant</span></h1>
     </div>
-    <div class="doc-tagline">What we sell, to whom, and how it's packaged.</div>
-    <p class="doc-subtitle">The single source of truth for the agency. Positioning, offers, ICPs, packaging and the open decisions — in one place so we both sell the same thing, the same way.</p>
+    <div class="doc-tagline"><span class="lime-grad">Made under pressure. Built for luxury.</span></div>
+    <p class="doc-subtitle">Single source of truth — what we sell, to whom, how it's packaged, and what we stand for. So we both sell the same thing, the same way.</p>
     <div class="doc-meta">
       <span class="meta-pill accent">Marketing + AI Agency</span>
       <span class="meta-pill">Founders — [ name ] + [ name ]</span>
-      <span class="meta-pill">v0.2 · working draft</span>
+      <span class="meta-pill">v0.4 · working draft</span>
     </div>
   </div>
 
@@ -326,8 +198,8 @@
     <div class="section-header"><span class="section-num">01</span><h2 class="section-title">Positioning</h2></div>
     <div class="positioning-block">
       <div class="positioning-label">What Diamant is</div>
-      <div class="positioning-statement">A <span class="pp">marketing + AI agency</span> that builds the whole engine — <span class="lime-grad">creative, funnel, and the system that turns attention into revenue</span> — for businesses that want premium done properly.</div>
-      <p class="positioning-sub"><strong>The diamond standard:</strong> high-value, exclusive, clean. We don't sell tools or tactics — we sell outcomes (sales, enrollments, booked appointments) and own the machine that produces them. One delivery engine, pointed at three markets, packaged as a clear value ladder. <em style="color:var(--white-ghost);font-style:normal;">(Tighten this statement together — see next steps.)</em></p>
+      <div class="positioning-statement">A <span class="pp">premium growth engine</span> for businesses that operate at the highest level. We build the complete system — <span class="lime-grad">creative, funnel, and the infrastructure that turns attention into revenue.</span></div>
+      <p class="positioning-sub"><strong>Three engines, one standard: the diamond standard.</strong> Every system we deliver is pressure-tested against real numbers and built to match the brands we work with. We partner selectively, we build precisely, and we deliver outcomes — sales, enrollments, booked appointments.</p>
     </div>
   </div>
   <div class="section-divider"></div>
@@ -339,280 +211,308 @@
       <div class="brand-card">
         <div class="brand-card-label">Color palette — kept tight</div>
         <div class="swatches">
-          <div class="swatch">
-            <div class="swatch-chip" style="background:#2F0696;"></div>
-            <div class="swatch-meta"><div class="swatch-name">Purple — Primary</div><div class="swatch-hex">#2F0696</div><div class="swatch-role">Brand core · all gradients · dominant accent</div></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-chip" style="background:#b6a0ff;"></div>
-            <div class="swatch-meta"><div class="swatch-name">Purple — Bright</div><div class="swatch-hex">#B6A0FF</div><div class="swatch-role">Readable accent text on dark</div></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-chip" style="background:#ff5fa2;"></div>
-            <div class="swatch-meta"><div class="swatch-name">Pink — Secondary</div><div class="swatch-hex">#FF5FA2</div><div class="swatch-role">Select borders / words only · sparing</div></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-chip" style="background:#DDFF00;"></div>
-            <div class="swatch-meta"><div class="swatch-name">Lime — Spark</div><div class="swatch-hex">#DDFF00</div><div class="swatch-role">Accent text in its own gradient · rare</div></div>
-          </div>
-          <div class="swatch">
-            <div class="swatch-chip" style="background:#25252f;"></div>
-            <div class="swatch-meta"><div class="swatch-name">Dark grey / Black</div><div class="swatch-hex">#25252F · #070709</div><div class="swatch-role">Surfaces · depth · base canvas</div></div>
-          </div>
+          <div class="swatch"><div class="swatch-chip" style="background:#2F0696"></div><div class="swatch-meta"><div class="swatch-name">Purple — Primary</div><div class="swatch-hex">#2F0696</div><div class="swatch-role">Brand core · all gradients · dominant accent</div></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#b6a0ff"></div><div class="swatch-meta"><div class="swatch-name">Purple — Bright</div><div class="swatch-hex">#B6A0FF</div><div class="swatch-role">Readable accent text on dark</div></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#ff5fa2"></div><div class="swatch-meta"><div class="swatch-name">Pink — Secondary</div><div class="swatch-hex">#FF5FA2</div><div class="swatch-role">Select borders / words only · sparing</div></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#DDFF00"></div><div class="swatch-meta"><div class="swatch-name">Lime — Spark</div><div class="swatch-hex">#DDFF00</div><div class="swatch-role">Accent text in its own gradient · rare</div></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:#25252f"></div><div class="swatch-meta"><div class="swatch-name">Dark grey / Black</div><div class="swatch-hex">#25252F · #070709</div><div class="swatch-role">Surfaces · depth · base canvas</div></div></div>
         </div>
       </div>
       <div class="brand-card">
         <div class="brand-card-label">Typography</div>
-        <div class="type-row">
-          <div class="type-eyebrow">Primary</div>
-          <div class="type-sample-1">Inter</div>
-          <div class="type-name">Inter — all variants (300–900)</div>
-        </div>
-        <div class="type-row">
-          <div class="type-eyebrow">Secondary</div>
-          <div class="type-sample-2">Helvetica / Grotesk — clean, professional supporting text and UI labels.</div>
-          <div class="type-name">Helvetica / Grotesk</div>
-        </div>
-        <div class="type-row">
-          <div class="type-eyebrow">Feel</div>
-          <div class="type-sample-2">Clean, smooth, premium. Generous space, tight letter-spacing on headlines, restraint everywhere else.</div>
-        </div>
+        <div class="type-row"><div class="type-eyebrow">Primary</div><div class="type-sample-1">Inter</div><div class="type-name">Inter — all variants (300–900)</div></div>
+        <div class="type-row"><div class="type-eyebrow">Secondary</div><div class="type-sample-2">Helvetica / Grotesk — clean, professional supporting text and UI labels.</div><div class="type-name">Helvetica / Grotesk</div></div>
+        <div class="type-row"><div class="type-eyebrow">Feel</div><div class="type-sample-2">Clean, smooth, premium. Generous space, tight letter-spacing on headlines, restraint everywhere else.</div></div>
       </div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- 03 OFFERS -->
+  <!-- ================================================ -->
+  <!-- 03 COMMERCE -->
+  <!-- ================================================ -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">The three offers</h2></div>
-    <p class="section-intro">One delivery engine — AI ads → funnel → conversion — pointed at three markets with three different conversion events. No single lead offer; all three run in parallel. The offer is named for the outcome; the engine inside is the same machine, skinned three ways.</p>
-    <div class="offer-grid">
-      <div class="offer-card">
+    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Commerce</h2></div>
+
+    <div class="offer-hero">
+      <div class="offer-hero-top">
         <div class="offer-badge">Offer 01</div>
-        <div class="offer-name">Commerce</div>
-        <div class="offer-outcome">Sales, straight to checkout</div>
-        <div class="offer-line">AI ads → conversion funnel / webshop → CTA is buy.</div>
-        <div class="offer-meta-label">Conversion event</div>
-        <div class="offer-meta-val">The purchase.</div>
-        <div class="offer-meta-label">Built for</div>
-        <div class="offer-meta-val"><span class="muted">Ecommerce brands.</span></div>
+        <div class="offer-role">Cashflow · proof · volume</div>
       </div>
-      <div class="offer-card">
-        <div class="offer-badge">Offer 02</div>
-        <div class="offer-name">Authority</div>
-        <div class="offer-outcome">Applications &amp; booked calls</div>
-        <div class="offer-line">AI ads → landing page → CTA is an application / call. Product design optional.</div>
-        <div class="offer-meta-label">Conversion event</div>
-        <div class="offer-meta-val">A qualified application.</div>
-        <div class="offer-meta-label">Built for</div>
-        <div class="offer-meta-val"><span class="muted">Online coaches &amp; mentors.</span></div>
-      </div>
-      <div class="offer-card">
-        <div class="offer-badge">Offer 03</div>
-        <div class="offer-name">Concierge</div>
-        <div class="offer-outcome">Booked appointments, on autopilot</div>
-        <div class="offer-line">AI ads → form → system flags the lead → AI voice agent calls in seconds → books the calendar.</div>
-        <div class="offer-meta-label">Conversion event</div>
-        <div class="offer-meta-val">A booked appointment.</div>
-        <div class="offer-meta-label">Built for</div>
-        <div class="offer-meta-val"><span class="muted">Appointment-based luxury businesses.</span></div>
-      </div>
+      <div class="offer-name">Commerce</div>
+      <div class="offer-outcome">Sales, straight to checkout</div>
+      <div class="offer-mechanic">Ads → conversion funnel / webshop → CTA is <strong>buy</strong>. The fastest path to results and case studies — days, not months. Volume and revenue engine.</div>
+      <div class="offer-conversion">Conversion event: <b>the purchase</b></div>
     </div>
-  </div>
-  <div class="section-divider"></div>
 
-  <!-- 04 ICP -->
-  <div class="section reveal">
-    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Who we sell to — ICP per offer</h2></div>
-    <div class="icp-grid">
-      <div class="icp-card">
-        <span class="icp-tag">Commerce</span>
-        <div class="icp-name">Ecommerce brands</div>
-        <div class="icp-role">Broad — on purpose</div>
-        <div class="icp-body">Kept un-niched while we <strong>test the market</strong>. Run across categories where AI creative shines and ad policy allows — beauty, supplements, apparel, home/lifestyle, gadgets — then niche by evidence over the first 3–6 months.
-          <div class="flag"><strong>Note:</strong> mercenary, ROAS-driven buyers. The cashflow + fast-proof engine — don't let it carry the premium brand story.</div>
-        </div>
+    <div class="icp-pain">
+      <div class="icp-mini">
+        <div class="icp-mini-label">ICP</div>
+        <div class="icp-mini-name">Ecommerce brands</div>
+        <div class="icp-mini-note">Kept <strong>broad on purpose</strong> — market-testing across visual product categories (beauty, supplements, apparel, home, gadgets). Niche by evidence over 3–6 months.</div>
       </div>
-      <div class="icp-card">
-        <span class="icp-tag">Authority</span>
-        <div class="icp-name">Online coaches &amp; mentors</div>
-        <div class="icp-role">Umbrella ICP</div>
-        <div class="icp-body">High-ticket coaches and program creators who live in the ads → VSL → application → call funnel and understand ROAS.
-          <div class="flag"><strong>For execution:</strong> "coaches" is too broad to write one converting page for — pick the specific sub-audiences to speak to. Broad as the label, specific in the copy.</div>
-        </div>
-      </div>
-      <div class="icp-card span2">
-        <span class="icp-tag">Concierge</span>
-        <div class="icp-name">Appointment-based luxury</div>
-        <div class="icp-role">Most locked of the three</div>
-        <div class="icp-body">High-ticket, high-consideration, consultative bookings — exactly where speed-to-lead is the product.
-          <ul class="icp-list">
-            <li><strong>Luxury real estate agents</strong> — local, affluent, inquiry → viewing.</li>
-            <li><strong>Luxury home design</strong> — same affluent-homeowner ICP; natural cross-referral with real estate. One local "luxury property" cluster.</li>
-            <li><strong>High-ticket concierge stays / resorts</strong> — under consideration. Fenced to inquiry/concierge bookings (private villas, retreats, group/event) — <em>not</em> OTA / instant-checkout. Destination targeting + seasonality = a separate playbook from the local pair.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="section-divider"></div>
-
-  <!-- 05 PACKAGING -->
-  <div class="section reveal">
-    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Packaging — the stone ladder</h2></div>
-    <div class="tier-system-note">The same three tiers sit inside <strong>every</strong> offer. The <strong>engine</strong> decides what's inside; the <strong>stone</strong> signals the level. Additions don't get their own names — they <strong>tier you up</strong>. So "add social media management" literally means "move to Sapphire." A client buys <em>Concierge Emerald</em>, then becomes <em>Concierge Sapphire</em> the moment they add social.</div>
-    <div class="tier-grid">
-      <div class="tier-card">
-        <div class="tier-stone"><span class="tier-dot" style="background:#8a64f0;"></span><span class="tier-name">Emerald</span></div>
-        <div class="tier-level">Foundation</div>
-        <ul class="tier-list">
-          <li class="base">The core engine only</li>
-          <li class="base">AI ads + the offer's funnel / landing / lead-capture</li>
+      <div class="pain-card">
+        <div class="pain-label">Pain points</div>
+        <ul class="pain-list">
+          <li><strong>"Spending on ads but ROAS keeps sliding."</strong> <span>— Creative burns out, targeting drifts, money going out with less coming back.</span></li>
+          <li><strong>"Traffic comes but doesn't buy — conversions are stuck."</strong> <span>— Store is live, ads running, but product pages don't close.</span></li>
+          <li><strong>"I'm doing everything — ads, content, fulfillment — and growth has stalled."</strong> <span>— Wearing every hat. Social is the first thing dropped.</span></li>
         </ul>
-        <div class="tier-price">Entry point · <b>price [ fill ]</b></div>
       </div>
-      <div class="tier-card">
-        <div class="tier-stone"><span class="tier-dot" style="background:#b6a0ff;"></span><span class="tier-name">Sapphire</span></div>
-        <div class="tier-level">Growth</div>
-        <ul class="tier-list">
+    </div>
+
+    <div class="tier-ladder">
+      <div class="t-card">
+        <div class="t-stone"><span class="t-dot" style="background:#8a64f0"></span><span class="t-name">Emerald</span></div>
+        <div class="t-level">Foundation</div>
+        <ul class="t-items">
+          <li class="base"><strong>Ads</strong></li>
+          <li class="base"><strong>Ecommerce store</strong></li>
+        </ul>
+      </div>
+      <div class="t-card">
+        <div class="t-stone"><span class="t-dot" style="background:#b6a0ff"></span><span class="t-name">Sapphire</span></div>
+        <div class="t-level">Growth</div>
+        <ul class="t-items">
           <li class="base">Everything in Emerald</li>
           <li><strong>Social media management</strong></li>
         </ul>
-        <div class="tier-price">The "most pick this" middle · <b>price [ fill ]</b></div>
       </div>
-      <div class="tier-card flagship">
-        <div class="tier-stone"><span class="tier-dot" style="background:#DDFF00;"></span><span class="tier-name lime-grad">Diamond</span></div>
-        <div class="tier-level">Flagship</div>
-        <ul class="tier-list">
+      <div class="t-card pushed">
+        <div class="t-stone"><span class="t-dot" style="background:#DDFF00"></span><span class="t-name lime-grad">Diamond</span></div>
+        <div class="t-level">Flagship</div>
+        <ul class="t-items">
           <li class="base">Everything in Sapphire</li>
-          <li><strong>AI backend automation</strong></li>
-          <li><strong>Exclusive results dashboard</strong></li>
-          <li><strong>GEO / AI visibility</strong></li>
-          <li>Priority everything</li>
-          <li class="base"><em>Authority Diamond also folds in product design</em></li>
+          <li><strong>Backend automations</strong></li>
+          <li><em>Automations TBD — leaning chatbot system</em></li>
         </ul>
-        <div class="tier-price">The namesake tier · <b>price [ fill ]</b></div>
+        <span class="t-pushed-tag">Pushed tier</span>
       </div>
-    </div>
-    <div class="blackdiamond">
-      <span class="bd-dot"></span>
-      <div class="bd-text"><strong>Black Diamond</strong> — invite-only, bespoke, capped, price unpublished. Parked for later. Its job: anchor Diamond as the sensible choice and give the biggest clients somewhere to climb.</div>
-      <span class="bd-tag">Future · by application</span>
-    </div>
-  </div>
-  <div class="section-divider"></div>
-
-  <!-- 06 ADD-ONS -->
-  <div class="section reveal">
-    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Add-ons — what tiers you up</h2></div>
-    <div class="addon-list">
-      <div class="addon-row">
-        <div class="addon-name">Social media management</div>
-        <div class="addon-desc">The headline addition. Takes any offer from Emerald to Sapphire.</div>
-        <span class="addon-tier sapphire">→ Sapphire</span>
-      </div>
-      <div class="addon-row">
-        <div class="addon-name">AI backend automation</div>
-        <div class="addon-desc">The ultimate upsell. Lead routing, CRM hygiene, reporting, fulfillment ops, AI support. Stickiness = once their ops run on it, leaving means rebuilding their business.</div>
-        <span class="addon-tier diamond">→ Diamond</span>
-      </div>
-      <div class="addon-row">
-        <div class="addon-name">Exclusive results dashboard</div>
-        <div class="addon-desc">Premium, client-facing, real-time. A differentiator and a retention hook — most agencies send ugly spreadsheets.</div>
-        <span class="addon-tier diamond">→ Diamond</span>
-      </div>
-      <div class="addon-row">
-        <div class="addon-name">GEO / AI visibility</div>
-        <div class="addon-desc">Get the client cited &amp; recommended by ChatGPT, Gemini, Perplexity. Long-game authority layer — sell it next to the fast engines.</div>
-        <span class="addon-tier diamond">→ Diamond / à la carte</span>
-      </div>
-      <div class="addon-row">
-        <div class="addon-name">Product design</div>
-        <div class="addon-desc">Building the actual course / mentorship / offer. Native to Authority. High value, but cap it and scope it as a fixed sprint.</div>
-        <span class="addon-tier native">Authority</span>
+      <div class="t-card enterprise">
+        <div class="t-stone"><span class="t-dot" style="background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft)"></span><span class="t-name">Black Diamond</span></div>
+        <div class="t-level">Enterprise · exclusive</div>
+        <ul class="t-items">
+          <li class="base">Everything in Diamond</li>
+          <li><strong>Custom software &amp; apps</strong></li>
+          <li><strong>Product design</strong></li>
+          <li><em>Bespoke · by application</em></li>
+        </ul>
+        <span class="t-enterprise-tag">Invite only · custom</span>
       </div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- 07 ENGINE ROLES -->
+  <!-- ================================================ -->
+  <!-- 04 AUTHORITY -->
+  <!-- ================================================ -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">What each engine is for</h2></div>
-    <div class="role-grid">
-      <div class="role-card">
-        <div class="role-engine">Commerce</div>
-        <div class="role-tag">Cashflow · proof</div>
-        <div class="role-desc">Fastest path to results and case studies (days, not months). Volume and revenue while the others build the premium narrative.</div>
+    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Authority</h2></div>
+
+    <div class="offer-hero">
+      <div class="offer-hero-top">
+        <div class="offer-badge">Offer 02</div>
+        <div class="offer-role">LTV · relationship · brand</div>
       </div>
-      <div class="role-card">
-        <div class="role-engine">Authority</div>
-        <div class="role-tag">LTV · relationship</div>
-        <div class="role-desc">High lifetime value, trust-driven sales, recurring. The brand-builder's engine — slower to close, stickier once in.</div>
+      <div class="offer-name">Authority</div>
+      <div class="offer-outcome">Applications &amp; booked calls</div>
+      <div class="offer-mechanic">Ads → landing page → CTA is <strong>application / call</strong>. High lifetime value, trust-driven sales. The brand-builder's engine — slower to close, stickier once in.</div>
+      <div class="offer-conversion">Conversion event: <b>a qualified application</b></div>
+    </div>
+
+    <div class="icp-pain">
+      <div class="icp-mini">
+        <div class="icp-mini-label">ICP</div>
+        <div class="icp-mini-name">Online coaches &amp; mentors</div>
+        <div class="icp-mini-note">Umbrella ICP. Specific sub-audiences to be defined at execution — broad as the label, <strong>specific in the copy</strong>.</div>
       </div>
-      <div class="role-card">
-        <div class="role-engine">Concierge</div>
-        <div class="role-tag">Premium · high-consideration</div>
-        <div class="role-desc">Most defensible mechanic — speed-to-lead is a number the client feels immediately. The high-ticket, premium-vibe engine.</div>
+      <div class="pain-card">
+        <div class="pain-label">Pain points</div>
+        <ul class="pain-list">
+          <li><strong>"I know my stuff but I can't fill my program."</strong> <span>— Pipeline is inconsistent, enrollments come in bursts not reliably.</span></li>
+          <li><strong>"I have all this knowledge but I can't package it into something people will pay for."</strong> <span>— Product chaos. Ideas scattered, no cohesive offer. → Diamond pain.</span></li>
+          <li><strong>"Social media eats all my time and I'm still not growing."</strong> <span>— Consistency is everything for authority, but posting is a grind with random results.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tier-ladder">
+      <div class="t-card">
+        <div class="t-stone"><span class="t-dot" style="background:#8a64f0"></span><span class="t-name">Emerald</span></div>
+        <div class="t-level">Foundation</div>
+        <ul class="t-items">
+          <li class="base"><strong>Ads</strong></li>
+          <li class="base"><strong>Social media management</strong></li>
+        </ul>
+      </div>
+      <div class="t-card">
+        <div class="t-stone"><span class="t-dot" style="background:#b6a0ff"></span><span class="t-name">Sapphire</span></div>
+        <div class="t-level">Growth</div>
+        <ul class="t-items">
+          <li class="base">Everything in Emerald</li>
+          <li><strong>Landing page design</strong></li>
+          <li><em>Design only — not product/funnel</em></li>
+        </ul>
+      </div>
+      <div class="t-card pushed">
+        <div class="t-stone"><span class="t-dot" style="background:#DDFF00"></span><span class="t-name lime-grad">Diamond</span></div>
+        <div class="t-level">Flagship</div>
+        <ul class="t-items">
+          <li class="base">Everything in Sapphire</li>
+          <li><strong>Custom funnel / product design</strong></li>
+          <li><strong>Landing page with full funnel</strong></li>
+        </ul>
+        <span class="t-pushed-tag">Pushed tier</span>
+      </div>
+      <div class="t-card enterprise">
+        <div class="t-stone"><span class="t-dot" style="background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft)"></span><span class="t-name">Black Diamond</span></div>
+        <div class="t-level">Enterprise · exclusive</div>
+        <ul class="t-items">
+          <li class="base">Everything in Diamond</li>
+          <li><strong>Backend automations</strong></li>
+          <li><strong>Custom dashboards</strong></li>
+          <li><strong>Client treatment processes</strong></li>
+          <li><em>Bespoke · by application</em></li>
+        </ul>
+        <span class="t-enterprise-tag">Invite only · custom</span>
       </div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- 08 BOTTLENECKS -->
+  <!-- ================================================ -->
+  <!-- 05 CONCIERGE -->
+  <!-- ================================================ -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Bottlenecks to design around</h2></div>
+    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Concierge</h2></div>
+
+    <div class="offer-hero">
+      <div class="offer-hero-top">
+        <div class="offer-badge">Offer 03</div>
+        <div class="offer-role">Premium · high-consideration</div>
+      </div>
+      <div class="offer-name">Concierge</div>
+      <div class="offer-outcome">Booked appointments, on autopilot</div>
+      <div class="offer-mechanic">Ads → form → system flags the lead → <strong>voice system calls in seconds</strong> → books the calendar. Most defensible mechanic — speed-to-lead is a number the client feels immediately.</div>
+      <div class="offer-conversion">Conversion event: <b>a booked appointment</b></div>
+    </div>
+
+    <div class="icp-pain">
+      <div class="icp-mini">
+        <div class="icp-mini-label">ICP</div>
+        <div class="icp-mini-name">Luxury real estate &amp; home design</div>
+        <div class="icp-mini-note">Appointment-based luxury. Local affluent-homeowner cluster with natural cross-referral. <strong>High-ticket concierge stays</strong> under consideration (fenced to inquiry/concierge bookings only).</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-label">Pain points</div>
+        <ul class="pain-list">
+          <li><strong>"I'm paying for leads but half are tire-kickers."</strong> <span>— Lead quality, not quantity. Unqualified inquiries waste their time.</span></li>
+          <li><strong>"By the time I call back, they've already booked someone else."</strong> <span>— Speed-to-lead. They're in showings/on-site, can't respond for hours.</span></li>
+          <li><strong>"I know I should be building a brand online but I'm too busy closing deals."</strong> <span>— Social and brand presence compounds but keeps falling off.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tier-ladder">
+      <div class="t-card">
+        <div class="t-stone"><span class="t-dot" style="background:#8a64f0"></span><span class="t-name">Emerald</span></div>
+        <div class="t-level">Foundation</div>
+        <ul class="t-items">
+          <li class="base"><strong>Ads</strong></li>
+          <li class="base"><strong>Lead capture system</strong></li>
+        </ul>
+      </div>
+      <div class="t-card pushed">
+        <div class="t-stone"><span class="t-dot" style="background:#b6a0ff"></span><span class="t-name">Sapphire</span></div>
+        <div class="t-level">Growth</div>
+        <ul class="t-items">
+          <li class="base">Everything in Emerald</li>
+          <li><strong>Social media management</strong></li>
+        </ul>
+        <span class="t-pushed-tag">Pushed tier</span>
+      </div>
+      <div class="t-card">
+        <div class="t-stone"><span class="t-dot" style="background:#DDFF00"></span><span class="t-name lime-grad">Diamond</span></div>
+        <div class="t-level">Flagship</div>
+        <ul class="t-items">
+          <li class="base">Everything in Sapphire</li>
+          <li><strong>Custom call pickup system</strong></li>
+          <li><strong>Landing page</strong></li>
+        </ul>
+      </div>
+      <div class="t-card enterprise">
+        <div class="t-stone"><span class="t-dot" style="background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft)"></span><span class="t-name">Black Diamond</span></div>
+        <div class="t-level">Enterprise · exclusive</div>
+        <ul class="t-items">
+          <li class="base">Everything in Diamond</li>
+          <li><strong>GEO / AI &amp; SEO visibility</strong></li>
+          <li><strong>Custom dashboards</strong></li>
+          <li><strong>Backend automations</strong></li>
+          <li><em>Bespoke · by application</em></li>
+        </ul>
+        <span class="t-enterprise-tag">Invite only · custom</span>
+      </div>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <!-- ================================================ -->
+  <!-- 06 BOTTLENECKS -->
+  <!-- ================================================ -->
+  <div class="section reveal">
+    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Bottlenecks to design around</h2></div>
     <div class="bottleneck-list">
       <div class="bottleneck">
         <div class="bottleneck-head"><span class="bottleneck-num">RISK 01</span><span class="bottleneck-title">Proof concentration</span></div>
-        <div class="bottleneck-body">Three engines means you need credible proof in three categories before any one looks legit. Spread the first clients too thin and you're "the agency for X" in none.</div>
-        <div class="bottleneck-move"><b>Move:</b> track case studies per engine from day one and double down where traction shows first — let proof decide, not a pre-picked favorite.</div>
+        <div class="bottleneck-body">Three engines means proof needed in three categories. Spread the first clients too thin and no single engine reaches credibility.</div>
+        <div class="bottleneck-move"><b>Move:</b> track case studies per engine from day one; double down where traction shows first.</div>
       </div>
       <div class="bottleneck">
         <div class="bottleneck-head"><span class="bottleneck-num">RISK 02</span><span class="bottleneck-title">Context-switching tax</span></div>
-        <div class="bottleneck-body">Each engine is a different stack and metric — Commerce is campaign-burst, Concierge is ongoing ops, product design is deep founder-brain work. Flipping daily erodes quality.</div>
-        <div class="bottleneck-move"><b>Move:</b> batch by engine in blocks; write the SOP for an engine before selling the second client in it.</div>
+        <div class="bottleneck-body">Each engine is a different stack — Commerce is campaign-burst, Concierge is ongoing ops, product design is deep founder-brain work.</div>
+        <div class="bottleneck-move"><b>Move:</b> batch by engine in blocks; write the SOP for each engine before selling the second client in it.</div>
       </div>
       <div class="bottleneck">
         <div class="bottleneck-head"><span class="bottleneck-num">RISK 03</span><span class="bottleneck-title">Concierge unit economics</span></div>
-        <div class="bottleneck-body">Voice-AI lead capture is usually priced per-lead / per-minute, so cost-to-serve scales with the client's volume. A high-volume client can become the least profitable one.</div>
+        <div class="bottleneck-body">Voice-based lead capture is per-lead / per-minute cost. A high-volume client can become the least profitable one.</div>
         <div class="bottleneck-move"><b>Move:</b> make the voice cost a pass-through or volume-tier — don't absorb it into a flat retainer.</div>
       </div>
       <div class="bottleneck">
         <div class="bottleneck-head"><span class="bottleneck-num">RISK 04</span><span class="bottleneck-title">Product design throughput</span></div>
-        <div class="bottleneck-body">It's the least systematizable thing on offer and it lives in your heads. One demanding coach can stall the whole shop.</div>
-        <div class="bottleneck-move"><b>Move:</b> cap concurrent builds; scope product design as a fixed high-ticket sprint with a hard deliverable boundary.</div>
+        <div class="bottleneck-body">Least systematizable thing on offer, lives in your heads. One demanding coach can stall the shop.</div>
+        <div class="bottleneck-move"><b>Move:</b> cap concurrent builds; scope as a fixed high-ticket sprint with hard deliverable boundary.</div>
       </div>
       <div class="bottleneck">
-        <div class="bottleneck-head"><span class="bottleneck-num">RISK 05</span><span class="bottleneck-title">Dashboard build cost &amp; GEO timeline</span></div>
-        <div class="bottleneck-body">The dashboard has to show three metric sets (sales/ROAS, applications, booked appointments). And GEO results build over months, not days.</div>
-        <div class="bottleneck-move"><b>Move:</b> build the dashboard modular (one shell, three metric templates). Position GEO as a long-game layer — and run it on Diamant itself first.</div>
+        <div class="bottleneck-head"><span class="bottleneck-num">RISK 05</span><span class="bottleneck-title">GEO timeline</span></div>
+        <div class="bottleneck-body">GEO/AI visibility results build over months, not days. If sold as a fast-result service it'll sour the relationship.</div>
+        <div class="bottleneck-move"><b>Move:</b> position it as a long-game authority layer. Run it on Diamant itself first — cheapest proof you'll get.</div>
       </div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- 09 DECISIONS -->
+  <!-- 07 DECISIONS -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">09</span><h2 class="section-title">Open decisions — settle with cofounder</h2></div>
+    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Open decisions — settle with cofounder</h2></div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Pricing — everything</div>
-      <div class="decision-body">A number we can both quote with confidence for all 9 cells (3 offers × 3 stones), plus add-on pricing. This is the priority. [ fill ]</div>
+      <div class="decision-body">All cells across all offers and tiers, plus Black Diamond positioning (custom quote, floor price, or fully bespoke). [ fill ]</div>
+    </div>
+    <div class="decision">
+      <div class="decision-q"><span class="marker">▸</span> Commerce Diamond automations</div>
+      <div class="decision-body"><span class="note">Leaning: chatbot system only for Diamond</span> — other automations (abandoned cart, lifecycle flows, segmentation, review collection, reporting) pushed to Black Diamond. Lock this.</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Fulfillment capacity</div>
-      <div class="decision-body">Max concurrent clients per engine before quality drops. What's the cap before we hire or systematize harder? [ fill ]</div>
-    </div>
-    <div class="decision">
-      <div class="decision-q"><span class="marker">▸</span> Lead offer?</div>
-      <div class="decision-body">Current call: <span class="note">no designated lead — all three run in parallel.</span> If we ever choose a spearhead, instinct is Authority. For now, balance attention so no engine starves.</div>
+      <div class="decision-body">Max concurrent clients per engine before quality drops. [ fill ]</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Resort fence</div>
-      <div class="decision-body">Add high-ticket concierge stays to Concierge — yes/no — and confirm we restrict to inquiry/concierge bookings only. [ decide ]</div>
+      <div class="decision-body">Add high-ticket concierge stays to Concierge ICP — yes/no — restricted to inquiry/concierge bookings only. [ decide ]</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Authority sub-audiences</div>
-      <div class="decision-body">The specific coaching sub-niches we write ads + landing copy to (even though the ICP label stays broad). [ fill ]</div>
+      <div class="decision-body">Specific coaching sub-niches for ad targeting + landing copy. [ fill ]</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Name + identity lock</div>
@@ -621,16 +521,16 @@
   </div>
   <div class="section-divider"></div>
 
-  <!-- 10 NEXT -->
+  <!-- 08 NEXT -->
   <div class="section reveal action-block">
-    <div class="section-header"><span class="section-num">10</span><h2 class="section-title">Next steps &amp; ownership</h2></div>
+    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Next steps &amp; ownership</h2></div>
     <div class="next-grid">
       <div class="next-card wide">
         <div class="next-title">This week — shared</div>
         <ul>
-          <li>Lock pricing for everything — all 9 cells + add-ons</li>
-          <li>Sort out the brand view + a clear, quotable statement of what we stand for</li>
-          <li>Settle the open decisions (resort fence, Authority sub-audiences)</li>
+          <li>Lock pricing for everything — all tiers across all offers</li>
+          <li>Decide Commerce Diamond automations (chatbot system only vs. more)</li>
+          <li>Settle open decisions (resort fence, Authority sub-audiences)</li>
           <li>Build one sample creative set for outreach</li>
         </ul>
       </div>
@@ -648,7 +548,7 @@
           <li>Define onboarding steps per engine</li>
           <li>Pick + document the tool stack for each engine</li>
           <li>Write SOPs per engine (start with whichever runs first)</li>
-          <li>Stand up brand: site, socials, the exclusive dashboard shell</li>
+          <li>Stand up brand: site, socials, dashboard shell</li>
         </ul>
       </div>
     </div>
@@ -657,9 +557,8 @@
   <!-- FOOTER -->
   <div class="doc-footer">
     <div class="footer-brand"><span class="mark">Diamant</span></div>
-    <div class="footer-note">Internal operating doc · founders only · v0.2</div>
+    <div class="footer-note">Internal operating doc · founders only · v0.4</div>
   </div>
-
 </div>
 
 <script>
