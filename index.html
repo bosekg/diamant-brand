@@ -32,7 +32,8 @@
   .gem{width:38px;height:38px;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(139,100,240,0.5))}
   .doc-title{font-size:clamp(40px,6vw,62px);font-weight:800;line-height:1;letter-spacing:-0.04em}
   .doc-title .mark{background:linear-gradient(120deg,var(--purple-light),var(--purple-soft));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .doc-tagline{font-size:clamp(17px,2.4vw,22px);font-weight:600;letter-spacing:-0.02em;margin-bottom:18px}
+  .doc-tagline{font-size:clamp(17px,2.4vw,22px);font-weight:600;letter-spacing:-0.02em;margin-bottom:6px}
+  .doc-tagline-secondary{font-size:14px;font-weight:500;color:var(--purple-bright);margin-bottom:18px;letter-spacing:-0.01em}
   .doc-subtitle{font-size:15px;color:var(--white-dim);max-width:560px;line-height:1.75}
   .doc-meta{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
   .meta-pill{font-size:11px;font-weight:500;padding:6px 14px;border:0.5px solid var(--border-strong);border-radius:30px;color:var(--white-dim);letter-spacing:0.03em}
@@ -73,6 +74,14 @@
   .type-sample-2{font-size:15px;font-weight:400;color:var(--white-dim)}
   .type-name{font-size:12px;color:var(--purple-bright);font-weight:600;margin-top:6px}
 
+  /* MARKET */
+  .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.market-grid{grid-template-columns:1fr}}
+  .market-card{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 24px}
+  .market-card-label{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--purple-bright);margin-bottom:10px}
+  .market-card-body{font-size:13px;color:var(--white-dim);line-height:1.6}
+  .market-card-body strong{color:var(--white);font-weight:600}
+
   /* OFFER SECTIONS */
   .offer-block{margin-bottom:50px}
   .offer-hero{background:linear-gradient(155deg,var(--purple-ghost),var(--black-3));border:0.5px solid var(--border-strong);border-radius:16px;padding:36px 38px;position:relative;overflow:hidden;margin-bottom:22px}
@@ -103,20 +112,21 @@
   .pain-list li strong{color:var(--white);font-weight:600;font-style:italic}
   .pain-list li span{color:var(--white-ghost);font-size:12px}
 
+  /* SUB-NICHES */
+  .niche-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .niche-tag{font-size:11px;font-weight:600;padding:5px 13px;border:0.5px solid var(--border-strong);border-radius:20px;color:var(--purple-bright)}
+
   /* TIER LADDER */
-  .tier-ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  @media(max-width:860px){.tier-ladder{grid-template-columns:1fr 1fr}}
-  @media(max-width:520px){.tier-ladder{grid-template-columns:1fr}}
+  .tier-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:700px){.tier-ladder{grid-template-columns:1fr}}
   .t-card{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:22px 20px;position:relative;overflow:hidden;display:flex;flex-direction:column}
   .t-card.pushed{border-color:var(--border-pink)}
   .t-card.pushed::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--pink-soft),transparent)}
-  .t-card.enterprise{background:linear-gradient(160deg,#0a0a0c,#15101f);border-color:var(--border-strong)}
   .t-stone{display:flex;align-items:center;gap:8px;margin-bottom:3px}
   .t-dot{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);flex-shrink:0}
   .t-name{font-size:15px;font-weight:800;letter-spacing:-0.01em}
   .t-level{font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-ghost);margin-bottom:14px}
   .t-card.pushed .t-level{color:var(--pink)}
-  .t-card.enterprise .t-level{color:var(--purple-bright)}
   .t-items{list-style:none;display:flex;flex-direction:column;gap:7px;flex:1}
   .t-items li{font-size:11.5px;color:var(--white-dim);line-height:1.45;padding-left:16px;position:relative}
   .t-items li::before{content:'+';position:absolute;left:0;color:var(--purple-soft);font-weight:700;font-size:12px}
@@ -124,7 +134,12 @@
   .t-items li strong{color:var(--white);font-weight:600}
   .t-items li em{color:var(--purple-bright);font-style:normal;font-size:11px}
   .t-pushed-tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);border:0.5px solid var(--border-pink);padding:3px 9px;border-radius:14px;margin-top:14px}
-  .t-enterprise-tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple-bright);border:0.5px solid var(--border-strong);padding:3px 9px;border-radius:14px;margin-top:14px}
+
+  /* PARKED NOTE */
+  .parked-note{background:var(--black-3);border:0.5px solid var(--border);border-radius:12px;padding:18px 22px;margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .parked-dot{width:12px;height:12px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft);flex-shrink:0}
+  .parked-text{font-size:12px;color:var(--white-ghost);line-height:1.55;flex:1;min-width:200px}
+  .parked-text strong{color:var(--white-dim);font-weight:600}
 
   /* BOTTLENECKS */
   .bottleneck-list{display:flex;flex-direction:column;gap:12px}
@@ -161,11 +176,10 @@
   .footer-brand .mark{background:linear-gradient(100deg,var(--purple-bright),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .footer-note{font-size:12px;color:var(--white-ghost)}
 
-  /* REVEAL */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease}
   .reveal.in{opacity:1;transform:none}
   .doc-header>*{opacity:0;transform:translateY(18px);animation:rise 0.7s forwards}
-  .doc-eyebrow{animation-delay:0.05s}.brand-lockup{animation-delay:0.16s}.doc-tagline{animation-delay:0.28s}.doc-subtitle{animation-delay:0.4s}.doc-meta{animation-delay:0.52s}
+  .doc-eyebrow{animation-delay:0.05s}.brand-lockup{animation-delay:0.16s}.doc-tagline{animation-delay:0.28s}.doc-tagline-secondary{animation-delay:0.34s}.doc-subtitle{animation-delay:0.4s}.doc-meta{animation-delay:0.52s}
   @keyframes rise{to{opacity:1;transform:none}}
   @media(max-width:720px){.page{padding:56px 22px 90px}}
 </style>
@@ -184,12 +198,13 @@
       </svg>
       <h1 class="doc-title"><span class="mark">Diamant</span></h1>
     </div>
-    <div class="doc-tagline"><span class="lime-grad">Made under pressure. Built for luxury.</span></div>
-    <p class="doc-subtitle">Single source of truth — what we sell, to whom, how it's packaged, and what we stand for. So we both sell the same thing, the same way.</p>
+    <div class="doc-tagline"><span class="lime-grad">Made under pressure. Delivered for brilliance.</span></div>
+    <div class="doc-tagline-secondary">Looks right. Feels right. Performs right.</div>
+    <p class="doc-subtitle">Single source of truth — what we sell, to whom, how it's packaged, and what we stand for.</p>
     <div class="doc-meta">
-      <span class="meta-pill accent">Marketing + AI Agency</span>
+      <span class="meta-pill accent">Premium Growth Partner</span>
       <span class="meta-pill">Founders — [ name ] + [ name ]</span>
-      <span class="meta-pill">v0.4 · working draft</span>
+      <span class="meta-pill">v0.5 · working draft</span>
     </div>
   </div>
 
@@ -198,8 +213,8 @@
     <div class="section-header"><span class="section-num">01</span><h2 class="section-title">Positioning</h2></div>
     <div class="positioning-block">
       <div class="positioning-label">What Diamant is</div>
-      <div class="positioning-statement">A <span class="pp">premium growth engine</span> for businesses that operate at the highest level. We build the complete system — <span class="lime-grad">creative, funnel, and the infrastructure that turns attention into revenue.</span></div>
-      <p class="positioning-sub"><strong>Three engines, one standard: the diamond standard.</strong> Every system we deliver is pressure-tested against real numbers and built to match the brands we work with. We partner selectively, we build precisely, and we deliver outcomes — sales, enrollments, booked appointments.</p>
+      <div class="positioning-statement">A <span class="pp">premium growth partner</span> that builds the complete system — <span class="lime-grad">creative, funnel, and the infrastructure that turns attention into revenue.</span></div>
+      <p class="positioning-sub"><strong>We go deep into the niches we serve</strong> — knowing the market inside out, understanding the buyer, and delivering the whole product rather than a single piece of the puzzle. We partner selectively, build precisely, and own every layer from how it looks to how it performs. Two engines, one standard: the diamond standard.</p>
     </div>
   </div>
   <div class="section-divider"></div>
@@ -228,20 +243,44 @@
   </div>
   <div class="section-divider"></div>
 
+  <!-- 03 MARKET & APPROACH -->
+  <div class="section reveal">
+    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Market &amp; approach</h2></div>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-card-label">Paid ads</div>
+        <div class="market-card-body"><strong>UK + Netherlands</strong> — primary markets for ad campaigns. High digital adoption, affluent, English-friendly (NL), dense coaching and ecommerce ecosystems.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-label">Cold outreach</div>
+        <div class="market-card-body"><strong>US market</strong> — first 2 weeks while ads get sorted. Largest pool of ecommerce brands and online coaches. Outreach-first, then transition to inbound.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-label">Go-to-market sequence</div>
+        <div class="market-card-body"><strong>Webpage → Socials → VSL → Offer creation → Funnel education &amp; build-out.</strong> Each step feeds the next. The website is the foundation — everything points back to it.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-label">Voice rules</div>
+        <div class="market-card-body">Lead with <strong>what we are</strong>, never "we're not this, we're that." Avoid leading with "AI" — use <strong>"system"</strong> or <strong>"software"</strong> for automations and chatbots. Clean, smooth, concise, straight to the point.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
   <!-- ================================================ -->
-  <!-- 03 COMMERCE -->
+  <!-- 04 COMMERCE -->
   <!-- ================================================ -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">03</span><h2 class="section-title">Commerce</h2></div>
+    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Commerce</h2></div>
 
     <div class="offer-hero">
       <div class="offer-hero-top">
-        <div class="offer-badge">Offer 01</div>
+        <div class="offer-badge">Offer 01 · Ads + Ecommerce</div>
         <div class="offer-role">Cashflow · proof · volume</div>
       </div>
       <div class="offer-name">Commerce</div>
       <div class="offer-outcome">Sales, straight to checkout</div>
-      <div class="offer-mechanic">Ads → conversion funnel / webshop → CTA is <strong>buy</strong>. The fastest path to results and case studies — days, not months. Volume and revenue engine.</div>
+      <div class="offer-mechanic">Ads → conversion funnel / webshop → CTA is <strong>buy</strong>. The fastest path to results and case studies — days, not months.</div>
       <div class="offer-conversion">Conversion event: <b>the purchase</b></div>
     </div>
 
@@ -284,34 +323,27 @@
         <ul class="t-items">
           <li class="base">Everything in Sapphire</li>
           <li><strong>Backend automations</strong></li>
-          <li><em>Automations TBD — leaning chatbot system</em></li>
+          <li><em>Scope TBD — leaning chatbot system</em></li>
         </ul>
         <span class="t-pushed-tag">Pushed tier</span>
       </div>
-      <div class="t-card enterprise">
-        <div class="t-stone"><span class="t-dot" style="background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft)"></span><span class="t-name">Black Diamond</span></div>
-        <div class="t-level">Enterprise · exclusive</div>
-        <ul class="t-items">
-          <li class="base">Everything in Diamond</li>
-          <li><strong>Custom software &amp; apps</strong></li>
-          <li><strong>Product design</strong></li>
-          <li><em>Bespoke · by application</em></li>
-        </ul>
-        <span class="t-enterprise-tag">Invite only · custom</span>
-      </div>
+    </div>
+    <div class="parked-note">
+      <span class="parked-dot"></span>
+      <div class="parked-text"><strong>Black Diamond (enterprise)</strong> — custom software, apps, product design. Parked for future. Slot held.</div>
     </div>
   </div>
   <div class="section-divider"></div>
 
   <!-- ================================================ -->
-  <!-- 04 AUTHORITY -->
+  <!-- 05 AUTHORITY -->
   <!-- ================================================ -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">04</span><h2 class="section-title">Authority</h2></div>
+    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Authority</h2></div>
 
     <div class="offer-hero">
       <div class="offer-hero-top">
-        <div class="offer-badge">Offer 02</div>
+        <div class="offer-badge">Offer 02 · Ads + Landing</div>
         <div class="offer-role">LTV · relationship · brand</div>
       </div>
       <div class="offer-name">Authority</div>
@@ -324,7 +356,12 @@
       <div class="icp-mini">
         <div class="icp-mini-label">ICP</div>
         <div class="icp-mini-name">Online coaches &amp; mentors</div>
-        <div class="icp-mini-note">Umbrella ICP. Specific sub-audiences to be defined at execution — broad as the label, <strong>specific in the copy</strong>.</div>
+        <div class="icp-mini-note">Three sub-niches, UK/NL focus. Broad as the label, <strong>specific in the copy</strong> — each niche gets its own landing page and ad angle.</div>
+        <div class="niche-tags">
+          <span class="niche-tag">Fitness coaches</span>
+          <span class="niche-tag">Business / leadership coaches</span>
+          <span class="niche-tag">Wellness / longevity / mindset</span>
+        </div>
       </div>
       <div class="pain-card">
         <div class="pain-label">Pain points</div>
@@ -351,7 +388,7 @@
         <ul class="t-items">
           <li class="base">Everything in Emerald</li>
           <li><strong>Landing page design</strong></li>
-          <li><em>Design only — not product/funnel</em></li>
+          <li><em>Design only — without product/funnel</em></li>
         </ul>
       </div>
       <div class="t-card pushed">
@@ -364,155 +401,61 @@
         </ul>
         <span class="t-pushed-tag">Pushed tier</span>
       </div>
-      <div class="t-card enterprise">
-        <div class="t-stone"><span class="t-dot" style="background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft)"></span><span class="t-name">Black Diamond</span></div>
-        <div class="t-level">Enterprise · exclusive</div>
-        <ul class="t-items">
-          <li class="base">Everything in Diamond</li>
-          <li><strong>Backend automations</strong></li>
-          <li><strong>Custom dashboards</strong></li>
-          <li><strong>Client treatment processes</strong></li>
-          <li><em>Bespoke · by application</em></li>
-        </ul>
-        <span class="t-enterprise-tag">Invite only · custom</span>
-      </div>
+    </div>
+    <div class="parked-note">
+      <span class="parked-dot"></span>
+      <div class="parked-text"><strong>Black Diamond (enterprise)</strong> — backend automations, custom dashboards, client treatment processes. Parked for future. Slot held.</div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- ================================================ -->
-  <!-- 05 CONCIERGE -->
-  <!-- ================================================ -->
+  <!-- PARKED: CONCIERGE -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">05</span><h2 class="section-title">Concierge</h2></div>
-
-    <div class="offer-hero">
-      <div class="offer-hero-top">
-        <div class="offer-badge">Offer 03</div>
-        <div class="offer-role">Premium · high-consideration</div>
-      </div>
-      <div class="offer-name">Concierge</div>
-      <div class="offer-outcome">Booked appointments, on autopilot</div>
-      <div class="offer-mechanic">Ads → form → system flags the lead → <strong>voice system calls in seconds</strong> → books the calendar. Most defensible mechanic — speed-to-lead is a number the client feels immediately.</div>
-      <div class="offer-conversion">Conversion event: <b>a booked appointment</b></div>
-    </div>
-
-    <div class="icp-pain">
-      <div class="icp-mini">
-        <div class="icp-mini-label">ICP</div>
-        <div class="icp-mini-name">Luxury real estate &amp; home design</div>
-        <div class="icp-mini-note">Appointment-based luxury. Local affluent-homeowner cluster with natural cross-referral. <strong>High-ticket concierge stays</strong> under consideration (fenced to inquiry/concierge bookings only).</div>
-      </div>
-      <div class="pain-card">
-        <div class="pain-label">Pain points</div>
-        <ul class="pain-list">
-          <li><strong>"I'm paying for leads but half are tire-kickers."</strong> <span>— Lead quality, not quantity. Unqualified inquiries waste their time.</span></li>
-          <li><strong>"By the time I call back, they've already booked someone else."</strong> <span>— Speed-to-lead. They're in showings/on-site, can't respond for hours.</span></li>
-          <li><strong>"I know I should be building a brand online but I'm too busy closing deals."</strong> <span>— Social and brand presence compounds but keeps falling off.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="tier-ladder">
-      <div class="t-card">
-        <div class="t-stone"><span class="t-dot" style="background:#8a64f0"></span><span class="t-name">Emerald</span></div>
-        <div class="t-level">Foundation</div>
-        <ul class="t-items">
-          <li class="base"><strong>Ads</strong></li>
-          <li class="base"><strong>Lead capture system</strong></li>
-        </ul>
-      </div>
-      <div class="t-card pushed">
-        <div class="t-stone"><span class="t-dot" style="background:#b6a0ff"></span><span class="t-name">Sapphire</span></div>
-        <div class="t-level">Growth</div>
-        <ul class="t-items">
-          <li class="base">Everything in Emerald</li>
-          <li><strong>Social media management</strong></li>
-        </ul>
-        <span class="t-pushed-tag">Pushed tier</span>
-      </div>
-      <div class="t-card">
-        <div class="t-stone"><span class="t-dot" style="background:#DDFF00"></span><span class="t-name lime-grad">Diamond</span></div>
-        <div class="t-level">Flagship</div>
-        <ul class="t-items">
-          <li class="base">Everything in Sapphire</li>
-          <li><strong>Custom call pickup system</strong></li>
-          <li><strong>Landing page</strong></li>
-        </ul>
-      </div>
-      <div class="t-card enterprise">
-        <div class="t-stone"><span class="t-dot" style="background:linear-gradient(135deg,#2b2b33,#06060a);border:0.5px solid var(--purple-soft)"></span><span class="t-name">Black Diamond</span></div>
-        <div class="t-level">Enterprise · exclusive</div>
-        <ul class="t-items">
-          <li class="base">Everything in Diamond</li>
-          <li><strong>GEO / AI &amp; SEO visibility</strong></li>
-          <li><strong>Custom dashboards</strong></li>
-          <li><strong>Backend automations</strong></li>
-          <li><em>Bespoke · by application</em></li>
-        </ul>
-        <span class="t-enterprise-tag">Invite only · custom</span>
-      </div>
+    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Parked for future</h2></div>
+    <div class="parked-note" style="margin-top:0">
+      <span class="parked-dot"></span>
+      <div class="parked-text"><strong>Concierge</strong> — ads + lead capture system for appointment-based luxury businesses (real estate, home design, concierge rental stays). Full tier ladder designed. Excluded from launch — revisit once Commerce and Authority are running.</div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- ================================================ -->
-  <!-- 06 BOTTLENECKS -->
-  <!-- ================================================ -->
+  <!-- 07 BOTTLENECKS -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">06</span><h2 class="section-title">Bottlenecks to design around</h2></div>
+    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Bottlenecks to design around</h2></div>
     <div class="bottleneck-list">
       <div class="bottleneck">
         <div class="bottleneck-head"><span class="bottleneck-num">RISK 01</span><span class="bottleneck-title">Proof concentration</span></div>
-        <div class="bottleneck-body">Three engines means proof needed in three categories. Spread the first clients too thin and no single engine reaches credibility.</div>
+        <div class="bottleneck-body">Two engines means proof needed in two categories. Spread the first clients too thin and neither reaches credibility fast enough.</div>
         <div class="bottleneck-move"><b>Move:</b> track case studies per engine from day one; double down where traction shows first.</div>
       </div>
       <div class="bottleneck">
         <div class="bottleneck-head"><span class="bottleneck-num">RISK 02</span><span class="bottleneck-title">Context-switching tax</span></div>
-        <div class="bottleneck-body">Each engine is a different stack — Commerce is campaign-burst, Concierge is ongoing ops, product design is deep founder-brain work.</div>
+        <div class="bottleneck-body">Commerce is campaign-burst work; Authority product design is deep founder-brain work. Flipping between them daily erodes quality.</div>
         <div class="bottleneck-move"><b>Move:</b> batch by engine in blocks; write the SOP for each engine before selling the second client in it.</div>
       </div>
       <div class="bottleneck">
-        <div class="bottleneck-head"><span class="bottleneck-num">RISK 03</span><span class="bottleneck-title">Concierge unit economics</span></div>
-        <div class="bottleneck-body">Voice-based lead capture is per-lead / per-minute cost. A high-volume client can become the least profitable one.</div>
-        <div class="bottleneck-move"><b>Move:</b> make the voice cost a pass-through or volume-tier — don't absorb it into a flat retainer.</div>
-      </div>
-      <div class="bottleneck">
-        <div class="bottleneck-head"><span class="bottleneck-num">RISK 04</span><span class="bottleneck-title">Product design throughput</span></div>
+        <div class="bottleneck-head"><span class="bottleneck-num">RISK 03</span><span class="bottleneck-title">Product design throughput</span></div>
         <div class="bottleneck-body">Least systematizable thing on offer, lives in your heads. One demanding coach can stall the shop.</div>
         <div class="bottleneck-move"><b>Move:</b> cap concurrent builds; scope as a fixed high-ticket sprint with hard deliverable boundary.</div>
-      </div>
-      <div class="bottleneck">
-        <div class="bottleneck-head"><span class="bottleneck-num">RISK 05</span><span class="bottleneck-title">GEO timeline</span></div>
-        <div class="bottleneck-body">GEO/AI visibility results build over months, not days. If sold as a fast-result service it'll sour the relationship.</div>
-        <div class="bottleneck-move"><b>Move:</b> position it as a long-game authority layer. Run it on Diamant itself first — cheapest proof you'll get.</div>
       </div>
     </div>
   </div>
   <div class="section-divider"></div>
 
-  <!-- 07 DECISIONS -->
+  <!-- 08 DECISIONS -->
   <div class="section reveal">
-    <div class="section-header"><span class="section-num">07</span><h2 class="section-title">Open decisions — settle with cofounder</h2></div>
+    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Open decisions</h2></div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Pricing — everything</div>
-      <div class="decision-body">All cells across all offers and tiers, plus Black Diamond positioning (custom quote, floor price, or fully bespoke). [ fill ]</div>
+      <div class="decision-body">All cells across both offers and all tiers. [ fill ]</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Commerce Diamond automations</div>
-      <div class="decision-body"><span class="note">Leaning: chatbot system only for Diamond</span> — other automations (abandoned cart, lifecycle flows, segmentation, review collection, reporting) pushed to Black Diamond. Lock this.</div>
+      <div class="decision-body"><span class="note">Leaning: chatbot system only for Diamond</span> — other automations (abandoned cart, lifecycle flows, segmentation, review collection, reporting) pushed to Black Diamond when it launches.</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Fulfillment capacity</div>
       <div class="decision-body">Max concurrent clients per engine before quality drops. [ fill ]</div>
-    </div>
-    <div class="decision">
-      <div class="decision-q"><span class="marker">▸</span> Resort fence</div>
-      <div class="decision-body">Add high-ticket concierge stays to Concierge ICP — yes/no — restricted to inquiry/concierge bookings only. [ decide ]</div>
-    </div>
-    <div class="decision">
-      <div class="decision-q"><span class="marker">▸</span> Authority sub-audiences</div>
-      <div class="decision-body">Specific coaching sub-niches for ad targeting + landing copy. [ fill ]</div>
     </div>
     <div class="decision">
       <div class="decision-q"><span class="marker">▸</span> Name + identity lock</div>
@@ -521,17 +464,18 @@
   </div>
   <div class="section-divider"></div>
 
-  <!-- 08 NEXT -->
+  <!-- 09 NEXT STEPS -->
   <div class="section reveal action-block">
-    <div class="section-header"><span class="section-num">08</span><h2 class="section-title">Next steps &amp; ownership</h2></div>
+    <div class="section-header"><span class="section-num">09</span><h2 class="section-title">Next steps</h2></div>
     <div class="next-grid">
       <div class="next-card wide">
-        <div class="next-title">This week — shared</div>
+        <div class="next-title">Go-to-market — in order</div>
         <ul>
-          <li>Lock pricing for everything — all tiers across all offers</li>
-          <li>Decide Commerce Diamond automations (chatbot system only vs. more)</li>
-          <li>Settle open decisions (resort fence, Authority sub-audiences)</li>
-          <li>Build one sample creative set for outreach</li>
+          <li>Webpage — the foundation, everything points back to it</li>
+          <li>Socials — presence, authority, proof of life</li>
+          <li>VSL — the conversion asset that sells while you sleep</li>
+          <li>Offer creation — lock deliverables, pricing, onboarding per tier</li>
+          <li>Funnel education &amp; build-out — dive into the process, build the machine</li>
         </ul>
       </div>
       <div class="next-card">
@@ -542,22 +486,13 @@
         <div class="next-title">Cofounder — [ name ]</div>
         <ul><li>[ task ]</li><li>[ task ]</li><li>[ task ]</li></ul>
       </div>
-      <div class="next-card wide">
-        <div class="next-title">Before first client</div>
-        <ul>
-          <li>Define onboarding steps per engine</li>
-          <li>Pick + document the tool stack for each engine</li>
-          <li>Write SOPs per engine (start with whichever runs first)</li>
-          <li>Stand up brand: site, socials, dashboard shell</li>
-        </ul>
-      </div>
     </div>
   </div>
 
   <!-- FOOTER -->
   <div class="doc-footer">
     <div class="footer-brand"><span class="mark">Diamant</span></div>
-    <div class="footer-note">Internal operating doc · founders only · v0.4</div>
+    <div class="footer-note">Internal operating doc · founders only · v0.5</div>
   </div>
 </div>
 
